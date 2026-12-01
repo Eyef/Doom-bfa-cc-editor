@@ -42,7 +42,10 @@ Testing without a GUI: `python selftest.py` (should print `OK`), logic: `python 
 <a id="russian-version"></a>
 # Doom BFA Subtitle Editor (Qt / PySide6)
 
-Редактор для создания субтитров Doom BFA на другие языки на основе английских.
+Редактор для создания субтитров Doom BFA на другие языки на основе английских. Для тех, кто не в курсе:
+Doom BFA - это форк Rbdoom3bfg, который сам является форком Doom 3 bfg edition. В Doom BFA есть своя система
+субтитров в виде ccsscript файлов. Именно такие файлы позволяет удобно редактировать эта программа.
+
 Английская основа лежит в `english_base/`.
 
 ## Запуск
