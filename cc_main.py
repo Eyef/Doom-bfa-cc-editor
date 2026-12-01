@@ -155,8 +155,12 @@ class MainWindow(QMainWindow):
         self.ctx.limit = st.value('limit', 155, type=int)
         self.ctx.time_fmt = st.value('time_fmt', 'clock', type=str)
         self.ctx.link = st.value('link', True, type=bool)
-        default_eng = os.path.join(self.base_dir, 'english_base')
-        self.english_dir = st.value('english_dir', default_eng, type=str) or default_eng
+        # The bundled base lives in a temporary folder when running as a one-file .exe
+        # (it changes on every launch), so it is never stored - only a user override is.
+        self.default_english = os.path.join(self.base_dir, 'english_base')
+        saved = st.value('english_dir', '', type=str)
+        ok = bool(saved) and os.path.isdir(os.path.join(saved, 'cc', 'english'))
+        self.english_dir = saved if ok else self.default_english
         docs = os.path.join(os.path.expanduser('~'), 'Documents', 'DoomBFA-subtitles')
         self.projects_dir = st.value('projects_dir', docs, type=str) or docs
 
@@ -165,7 +169,8 @@ class MainWindow(QMainWindow):
         st.setValue('limit', self.ctx.limit)
         st.setValue('time_fmt', self.ctx.time_fmt)
         st.setValue('link', self.ctx.link)
-        st.setValue('english_dir', self.english_dir)
+        st.setValue('english_dir', '' if self.english_dir == self.default_english
+                    else self.english_dir)
         st.setValue('projects_dir', self.projects_dir)
         st.setValue('geometry', self.saveGeometry())
 
@@ -988,8 +993,9 @@ class MainWindow(QMainWindow):
         self.ctx.link = v['link']
         self.a_link.setChecked(v['link'])
         (self.a_fmt_clock if v['time_fmt'] == 'clock' else self.a_fmt_ms).setChecked(True)
-        if v['english_dir'] and v['english_dir'] != self.english_dir:
-            self.english_dir = v['english_dir']
+        new_eng = v['english_dir'] or self.default_english        # empty field = built-in base
+        if new_eng != self.english_dir:
+            self.english_dir = new_eng
             self._ref_cache = (None, None)
             if self.project is not None and self.project.lang != 'english':
                 self.project.ref = self._english_reference()
