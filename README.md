@@ -5,7 +5,7 @@
 <img width="1280" height="984" alt="cc_editor" src="https://github.com/user-attachments/assets/2e6a26d7-7444-460c-9716-2abe7bbff3a5" />
 
 
-An editor for creating Doom BFA subtitles in other languages based on the English version.
+An editor for creating Doom BFA subtitles in other languages based on the English version. (Doom BFA is Doom 3 BFG Edition fork)
 The English base files are located in `english_base/`.
 
 ## Getting Started
