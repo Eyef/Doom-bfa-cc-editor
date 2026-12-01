@@ -2,6 +2,9 @@
 
 # Doom BFA Subtitle Editor (Qt / PySide6)
 
+<img width="1280" height="984" alt="cc_editor" src="https://github.com/user-attachments/assets/2e6a26d7-7444-460c-9716-2abe7bbff3a5" />
+
+
 An editor for creating Doom BFA subtitles in other languages based on the English version.
 The English base files are located in `english_base/`.
 
