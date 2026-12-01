@@ -6,6 +6,7 @@
 
 
 An editor for creating Doom BFA subtitles in other languages based on the English version. (Doom BFA is Doom 3 BFG Edition fork)
+
 The English base files are located in `english_base/`.
 
 ## Getting Started
