@@ -83,7 +83,7 @@ CC Script Format:
 	color [200, 200, 200, 255]
 	priority 0
 	caption 0 "#cc_erebus3_00000000019"
-
+}
 
 {
 	name e3_computer_commence
